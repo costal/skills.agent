@@ -4,6 +4,7 @@ Install these skills directly from upstream. Each command includes the companion
 
 | Upstream skill | Install in the consuming project |
 | --- | --- |
+| [archify](https://github.com/tt-a1i/archify/tree/main/archify) | `npx skills add tt-a1i/archify --skill archify` |
 | [codebase-design](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) | `npx skills add mattpocock/skills --skill codebase-design` |
 | [diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) (formerly `diagnose`) | `npx skills add mattpocock/skills --skill diagnosing-bugs` |
 | [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) | `npx skills add mattpocock/skills --skill domain-modeling` |
