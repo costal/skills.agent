@@ -1,11 +1,11 @@
 ---
 name: folder-structure
-description: Decide where a file or folder goes and what it's called within a workspace — the project folder or folders you're working in, whether code, content, or data — rather than the whole repository. Use before creating, moving, renaming, or splitting files and folders; when reviewing a proposed tree; and for implicit placement decisions like "add a hook", "break this import cycle", "organize these assets", or "where should this live?"
+description: Decide where a file or folder goes and what it's called within a workspace — the primary source folder or folders, like `src/`, `apps/` and `packages/`, or `cmd/` — rather than the whole repository. Use before creating, moving, renaming, or splitting files and folders; when reviewing a proposed tree; and for implicit placement decisions like "add a hook", "break this import cycle", "organize these assets", or "where should this live?"
 ---
 
 # Folder structure
 
-Work within the **workspace**: one or more project folders — the folder you're in, or the set of related folders the task spans. A project folder holds one unit of work and usually has its own manifest (`package.json`, `pyproject.toml`, `go.mod`, and so on), but the workspace is the folder or folders together, not a single package. Place the item inside this workspace, and don't reach into the rest of the repository, which may hold other workspaces or unrelated folders. Adding or moving a project folder is a repository-level decision, outside this skill.
+Work within the **workspace**: the primary source folder or folders. In a single package that's usually `src/`; in a pnpm, Yarn or Bun workspaces monorepo it's `apps/` and `packages/`; in a Go module it's `cmd/`; and so on. The workspace is where the source code lives — not arbitrary folders, and not the repository's scaffolding (configuration, docs, scripts, tooling). Place the item inside the workspace and follow its structure; don't reach into the rest of the repository. Adding or removing a source folder (a new package, for example) is a repository-level decision, outside this skill.
 
 An item's kind is its role: what it contains, who uses it, and for what. Knowing that two items are the same kind helps you compare them; it doesn't establish that their paths should share a parent.
 

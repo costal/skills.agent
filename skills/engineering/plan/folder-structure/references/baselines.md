@@ -2,9 +2,9 @@
 
 A baseline is a layout the workspace already relies on. It may apply to just one concern.
 These notes cover cases where a path decision turns on a particular tool or convention a
-project folder uses. Defining which folders belong to the workspace — membership globs,
-`packages/`, `apps/` — is a repository-level decision, outside this skill, which places
-items within the project folders that already exist.
+source folder uses. Workspace membership — which folders count as the workspace — is
+repository-level configuration, outside this skill, which places items within the source
+folders that already exist.
 
 | Local evidence | Relevant question |
 | -------------- | ----------------- |
