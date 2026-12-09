@@ -1,13 +1,12 @@
 # Baselines
 
-A baseline is a layout the project already relies on. It may apply to just one concern.
-For example, a workspace glob selects package directories; it says nothing about
-where that package keeps its UI. These notes cover cases where a path decision turns on a
-particular tool or convention.
+A baseline is a layout the workspace already relies on. It may apply to just one concern.
+These notes cover cases where a path decision turns on a particular tool or convention the
+workspace uses. The repository root's layout — workspace membership globs, `packages/`,
+`apps/` — is outside this skill, which places items within a workspace.
 
 | Local evidence | Relevant question |
 | -------------- | ----------------- |
-| Root workspace declarations (`workspaces` or `pnpm-workspace.yaml`) | [Will the package manager discover this package?](baselines/monorepo.md) |
 | An active Next.js `app/` or `pages/` tree | [Will this path create or change a route?](baselines/nextjs.md) |
 | Code rendering terminal UI with Ink | [How do comparable projects group widgets and their state?](baselines/ink-cli.md) |
 | oclif command discovery or hook registration | [Will the CLI still find this command or hook?](baselines/oclif.md) |
@@ -16,7 +15,7 @@ particular tool or convention.
 Distinguish a path a tool reads from a tree its generator happens to produce. Moving a
 discovered file can change behavior; departing from a template may do nothing at all.
 A dependency indicates which examples might apply. Its presence alone does not establish
-how the project uses it.
+how the workspace uses it.
 
 Without a manifest, scripts, imports, registration code, nearby files or a project decision
 can still establish a constraint or convention. Mixed strategies can be deliberate: a CLI

@@ -9,14 +9,6 @@ The roles below are examples, not a list every module must fit. A local name can
 more precise: if `inputs/` contains question builders consumed by commands, the fact
 that another project's inputs render widgets is no reason to move it into the UI.
 
-## Workspaces
-
-| Example | Where it helps | Source |
-| ------- | -------------- | ------ |
-| `packages/` | A root directory grouping workspace packages. The configured membership patterns determine which paths qualify. | [Bun](https://bun.sh/docs/install/workspaces), [pnpm](https://pnpm.io/workspaces) |
-| `apps/` | A convention for distinguishing deployable apps and services from packages they consume. | [Turborepo](https://turborepo.dev/docs/crafting-your-repository/structuring-a-repository), [Nx](https://nx.dev/concepts/decisions/folder-structure) |
-| Contracts package | API definitions that clients and a server need to import independently. The dependency boundary gives the split a purpose. | [Effect HttpApi](https://github.com/Effect-TS/effect/tree/main/ai-docs/src/51_http-server) |
-
 ## Command lines
 
 | Example | Where it helps | Source |
@@ -42,7 +34,7 @@ that another project's inputs render widgets is no reason to move it into the UI
 | ------- | -------------- | ------ |
 | Handlers | Effect fixtures group HTTP implementations under `server/`; Gatsby CLI has `src/handlers/`. Both answer incoming work. | [Effect fixtures](https://github.com/Effect-TS/effect/tree/main/ai-docs/src/51_http-server/fixtures), [Gatsby CLI](https://github.com/gatsbyjs/gatsby/tree/master/packages/gatsby-cli/src) |
 | `jobs/` | Rails generates background job classes in `app/jobs/`. The example applies to work dispatched to a job runner. | [Rails Active Job](https://guides.rubyonrails.org/active_job_basics.html) |
-| Feature folders | bulletproof-react groups code by feature in `src/features/`. Nest feature modules and Nx scope libraries also group related behavior, with different rules for imports and exports. | [bulletproof-react](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md), [Nest](https://docs.nestjs.com/modules), Nx |
+| Feature folders | bulletproof-react groups code by feature in `src/features/`. Nest feature modules group related behavior too, with different rules for imports and exports. | [bulletproof-react](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md), [Nest](https://docs.nestjs.com/modules) |
 | Ports and adapters | A port describes an interaction; an adapter connects a UI or external system to it. The dependency direction matters, regardless of whether implementations live in `adapters/`. | [Cockburn](https://alistair.cockburn.us/hexagonal-architecture/) |
 | Domain modules | Business concepts that belong together can take their name from the project's language, such as billing or order processing. | Evans, *DDD Reference*, “Modules” |
 
