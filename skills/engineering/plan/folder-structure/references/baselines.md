@@ -1,9 +1,10 @@
 # Baselines
 
 A baseline is a layout the workspace already relies on. It may apply to just one concern.
-These notes cover cases where a path decision turns on a particular tool or convention the
-workspace uses. The repository root's layout — workspace membership globs, `packages/`,
-`apps/` — is outside this skill, which places items within a workspace.
+These notes cover cases where a path decision turns on a particular tool or convention a
+project folder uses. Defining which folders belong to the workspace — membership globs,
+`packages/`, `apps/` — is a repository-level decision, outside this skill, which places
+items within the project folders that already exist.
 
 | Local evidence | Relevant question |
 | -------------- | ----------------- |
