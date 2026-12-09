@@ -1,6 +1,6 @@
 # Reading the levels within a workspace
 
-The workspace is the boundary: the primary source folder or folders — `src/`, or `apps/` and `packages/`, or `cmd/` in Go — where the code lives. Work inside it. Start at the proposed parent and read outward, but stop at the workspace's edge; the rest of the repository is out of scope for placing an item.
+The workspace is the boundary: the packages that share a root manifest and are managed as one unit. Work inside it. Start at the proposed parent and read outward, but stop at the workspace's edge; the rest of the repository is out of scope for placing an item.
 
 Within the workspace, read until you can explain both what neighboring entries have in common and what distinguishes one from another. A project guide or architecture decision can explain a boundary that names alone wouldn't reveal.
 

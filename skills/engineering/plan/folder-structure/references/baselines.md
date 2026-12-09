@@ -1,10 +1,9 @@
 # Baselines
 
-A baseline is a layout the workspace already relies on. It may apply to just one concern.
-These notes cover cases where a path decision turns on a particular tool or convention a
-source folder uses. Workspace membership — which folders count as the workspace — is
-repository-level configuration, outside this skill, which places items within the source
-folders that already exist.
+A baseline is a layout a workspace's packages already rely on. It may apply to just one concern.
+These notes cover cases where a path decision turns on a tool or convention a package uses.
+Declaring which packages belong to a workspace is repository-level configuration, outside
+this skill, which places items inside the packages that already exist.
 
 | Local evidence | Relevant question |
 | -------------- | ----------------- |
@@ -16,7 +15,7 @@ folders that already exist.
 Distinguish a path a tool reads from a tree its generator happens to produce. Moving a
 discovered file can change behavior; departing from a template may do nothing at all.
 A dependency indicates which examples might apply. Its presence alone does not establish
-how the workspace uses it.
+how a package uses it.
 
 Without a manifest, scripts, imports, registration code, nearby files or a project decision
 can still establish a constraint or convention. Mixed strategies can be deliberate: a CLI

@@ -1,11 +1,11 @@
 ---
 name: folder-structure
-description: Decide where a file or folder goes and what it's called within a workspace — the primary source folder or folders, like `src/`, `apps/` and `packages/`, or `cmd/` — rather than the whole repository. Use before creating, moving, renaming, or splitting files and folders; when reviewing a proposed tree; and for implicit placement decisions like "add a hook", "break this import cycle", "organize these assets", or "where should this live?"
+description: Decide where a file or folder goes and what it's called within a workspace — the set of packages that share a root manifest and are managed as one unit — rather than the whole repository. Use before creating, moving, renaming, or splitting files and folders; when reviewing a proposed tree; and for implicit placement decisions like "add a hook", "break this import cycle", "organize these assets", or "where should this live?"
 ---
 
 # Folder structure
 
-Work within the **workspace**: the primary source folder or folders. In a single package that's usually `src/`; in a pnpm, Yarn or Bun workspaces monorepo it's `apps/` and `packages/`; in a Go module it's `cmd/`; and so on. The workspace is where the source code lives — not arbitrary folders, and not the repository's scaffolding (configuration, docs, scripts, tooling). Place the item inside the workspace and follow its structure; don't reach into the rest of the repository. Adding or removing a source folder (a new package, for example) is a repository-level decision, outside this skill.
+Find the **workspace** first: the set of packages — directories that each carry their own manifest — declared together by a manifest at the repository root and managed as one unit. Place files and folders inside the workspace's packages; leave the repository's own scaffolding (configuration, CI, docs) alone.
 
 An item's kind is its role: what it contains, who uses it, and for what. Knowing that two items are the same kind helps you compare them; it doesn't establish that their paths should share a parent.
 
