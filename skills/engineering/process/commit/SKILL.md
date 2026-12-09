@@ -31,6 +31,7 @@ description: Conventional commit format. Use when creating git commits — enfor
 | `docs`     | Documentation only                               | Optional        |
 | `test`     | Adding or updating tests                         | Optional        |
 | `style`    | Formatting, whitespace                           | Optional        |
+| `ci`       | CI/CD pipeline changes                           | Optional        |
 | `build`    | Build scripts, packaging, manifests              | Optional        |
 
 ## Scopes
@@ -54,6 +55,9 @@ scopes to use here.
 tracker. If the user asked for tracking and a real issue exists, reference it
 in a footer (`Fixes PROJ-12`) — never invent an ID, and never block a commit
 on a tracker that does not exist.
+
+A tracker reads only its own keywords, in its own places. For Linear's, see
+[references/linear.md](references/linear.md).
 
 ## Breaking changes
 

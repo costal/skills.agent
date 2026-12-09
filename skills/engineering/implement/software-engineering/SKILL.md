@@ -30,7 +30,10 @@ Code is a model of a domain, and the model is only as clear as its concepts.
 - **One concept has one name and one home.** Work that overlaps an existing concept folds into
   it, instead of starting a parallel one beside it.
 - **Keep each concept at its simplest:** what the people using it would call it, holding only what
-  they would expect it to hold.
+  they would expect it to hold. Simplifying one concept never drops another the request named.
+- **An ordinary word is not a new concept.** A word a request uses to describe something takes the
+  codebase's existing name for it, or stays a plain word; it never becomes a type, a component or a
+  heading of its own.
 - **Name things by their role in the domain,** never by the mechanism or library behind them.
   The mechanism changes; the role does not.
 
@@ -52,6 +55,9 @@ get much.
   switch it on, is a catalog: every new consumer then edits the center.
 - **Consumers supply what is their own:** the lower-order state, configuration or handlers.
   The abstraction supplies the rest.
+- **One consumer's different behavior lives in that consumer,** reading state or a port the base
+  offers. The base never changes its behavior for every consumer to suit one; at most it gains the
+  extension point, exposing what it already holds.
 - **The deletion test.** Deleting a deep module would scatter its complexity back into every
   caller. Deleting a shallow one would only move a few lines. A shallow module is indirection, not
   abstraction.

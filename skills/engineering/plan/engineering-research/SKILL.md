@@ -11,7 +11,7 @@ a pattern that established projects have converged on. Work that departs from it
 purpose, for a reason the comparison shows.
 
 This skill is about evaluating engineering work. Gathering facts on a general topic into a note is
-a different task — general research, not evaluation.
+the research skill.
 
 ## Principles
 
@@ -28,7 +28,14 @@ a different task — general research, not evaluation.
   underlying engine on its own) is never presented as what a library or platform recommends, and
   no work that touches stored data is built on it.
 - **Start from what was built and why.** The plan or issue that chose a design holds its
-  constraints. A comparison that ignores them answers a different question.
+  constraints. A comparison that ignores them answers a different question. When a constraint
+  changes, read the original plan in full and the library's intended use first, and say why it was
+  chosen and what exactly changed before offering another design: a design that matches the
+  library's intended use is kept, and the new constraint is met around it.
+- **Documentation before trial.** When a tool misbehaves or a question is about its setup (a
+  layout, a pool, an environment, CI), its own guides and configuration are read first and the
+  documented setup is proposed. Measurement confirms what the documentation predicts; it never
+  replaces reading it, and no temporary edit or one-case setting stands in for it.
 - **Weigh fairly.** Name each approach's strengths before its gaps. Size each verified gap:
   - a small adapter that closes it;
   - or a real flaw in the approach.
@@ -64,5 +71,5 @@ a different task — general research, not evaluation.
   recommendation.
 - **A decision it changes** is settled with the user, through the planning process, before any code
   changes.
-- **A broad reading question** (many sources, a long survey) is a research task, not an evaluation;
-  gather the facts first, then evaluate what they return.
+- **A broad reading question** (many sources, a long survey) is handed to the research skill's
+  background agent, and this skill evaluates what it returns.
