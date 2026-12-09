@@ -15,9 +15,12 @@ Replace `<name>` with a listed skill. [skills.sh](https://skills.sh/docs/faq) in
 
 ## Add an authored skill
 
-1. Create `skills/<name>/SKILL.md`. Use a lowercase name of at most 64 characters, with words separated by single hyphens. The directory and frontmatter names must match.
-2. Start the file with YAML frontmatter containing `name` and `description`. Describe what the skill does and when to use it; put the instructions below the frontmatter. Keep any scripts, references, or assets it needs in the same skill directory.
-3. Run `npx skills add . --list` to check local discovery before pushing. When adding the first skill, replace the empty-collection note above with its name and install command.
+Use `skills/<domain>/<stage>/<name>/SKILL.md`. Each domain has its own ordered list of stages in [skills/lifecycles.yml](skills/lifecycles.yml). When adding a domain, list its stages in lifecycle order and create the corresponding folders.
+
+1. Pick the **earliest stage in the domain's lifecycle where the skill applies**. The initial engineering lifecycle is `plan → implement → process`. For example, a design-review skill used during both planning and implementation belongs only at `skills/engineering/plan/design-review/SKILL.md`.
+2. Give the skill a name unique across the repository: the CLI installs by name, regardless of domain or stage. Use a lowercase name of at most 64 characters, with words separated by single hyphens. The directory and frontmatter names must match.
+3. Start the file with YAML frontmatter containing `name` and `description`. Describe what the skill does and when to use it; put the instructions below the frontmatter. Keep any scripts, references, or assets it needs in the same skill directory.
+4. Run `npx skills add . --list` to check local discovery before pushing. When adding the first skill, replace the empty-collection note above with its name and install command.
 
 ## Save a third-party skill
 

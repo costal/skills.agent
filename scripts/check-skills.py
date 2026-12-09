@@ -24,16 +24,38 @@ def listed_skills(source):
     return set(re.findall(r"^│    (\S+) *$", output, re.MULTILINE))
 
 
+def check_folders(parent, declared):
+    actual = {path.name for path in parent.iterdir() if path.is_dir()}
+    if actual != set(declared):
+        raise SystemExit(f"{parent}: lifecycles.yml declares {sorted(declared)}, found {sorted(actual)}")
+
+
+def authored_directories():
+    root = Path("skills")
+    lifecycles = yaml.safe_load((root / "lifecycles.yml").read_text())
+    if not isinstance(lifecycles, dict):
+        raise SystemExit("skills/lifecycles.yml: expected a mapping of domains to stage lists")
+    check_folders(root, lifecycles)
+    for domain, stages in lifecycles.items():
+        if not isinstance(stages, list) or not stages or not all(isinstance(s, str) for s in stages):
+            raise SystemExit(f"{domain}: expected an ordered list of stage names")
+        if len(set(stages)) != len(stages):
+            raise SystemExit(f"{domain}: lifecycle contains duplicate stages")
+        check_folders(root / domain, stages)
+        for stage in stages:
+            yield from (path for path in (root / domain / stage).iterdir() if path.is_dir())
+
+
 def check_authored():
-    skills = Path("skills")
-    expected = set()
+    directories = set(authored_directories())
     for file in Path(".").rglob("SKILL.md"):
-        if file.parent.parent != skills:
-            raise SystemExit(f"{file}: published definitions belong in skills/<name>/")
-    for directory in skills.iterdir():
-        if not directory.is_dir():
-            continue
+        if file.parent not in directories:
+            raise SystemExit(f"{file}: published definitions belong in skills/<domain>/<stage>/<name>/")
+    expected = set()
+    for directory in sorted(directories):
         name = directory.name
+        if name in expected:
+            raise SystemExit(f"{directory}: skill name {name!r} must be unique across domains and stages")
         if len(name) > 64 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
             raise SystemExit(f"{directory}: invalid skill name")
         file = directory / "SKILL.md"
