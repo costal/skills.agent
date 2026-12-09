@@ -1,29 +1,13 @@
-# Design principles for folder structure
+# Weighing plausible placements
 
-These principles rank one placement or name against another. Use them when several references fit, or when two
-rules pull different ways.
+First rule out choices that break a required path, ownership boundary, or consumer relationship. Among the remaining options, use these questions to make a decision and explain it with local evidence.
 
-| Principle | What it says | What it decides | Source |
-| --------- | ------------ | --------------- | ------ |
-| Consistency | Choose one organizing strategy and be consistent across the project. | The project's established strategy beats a locally better one: a new module follows the strategy the code already uses. | [Next.js, project structure](https://nextjs.org/docs/app/getting-started/project-structure) |
-| Colocation | Keep files that change together close to each other. | Within the strategy, a module sits with what changes with it, and a single-consumer module sits with its consumer. | [React, file structure](https://legacy.reactjs.org/docs/faq-structure.html); [Kent C. Dodds, "Colocation"](https://kentcdodds.com/blog/colocation) |
-| Cohesion in the domain's language | Choose modules that tell the story of the system and hold a cohesive set of concepts. Name them in the ubiquitous language. | A folder holds one kind; a domain folder is named for what it does, not for how it is built. | Evans, *DDD Reference*, "Modules" |
-| Scope over technical type | Group by scope (domain, feature) at the top, and by type only inside a scope. | `orders/`, `payments/` over `services/`, `models/`; `components/` inside an app's UI, not as a repository-wide bucket. | [Nx, project dependency rules](https://nx.dev/concepts/decisions/project-dependency-rules); React, file structure |
-| Intent at the top | A system's top-level structure should state what it does, not which framework built it. | Top-level names say the product's parts, not technologies. | [Robert C. Martin, "Screaming Architecture"](https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html) |
-| Shallow nesting | Avoid more than three or four nested folders. | Between two placements that are otherwise equal, the shallower one wins. Don't add a folder level for one file. | React, file structure |
-| One-way flow | Code flows from shared code to features to the app, and dependencies point inward. | A placement that would make shared code import a feature is wrong, however tidy it looks. | [bulletproof-react](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md); [Martin, the Dependency Rule](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) |
+| Question | Why it matters |
+| --- | --- |
+| Where would someone working on this feature, audience or workflow look? | Consistency matters at the scope where people navigate. [Next.js](https://nextjs.org/docs/app/getting-started/project-structure) illustrates multiple viable strategies even within one framework. |
+| What is maintained, moved, or consumed as a unit? | [Colocation](https://kentcdodds.com/blog/colocation) can favor keeping unlike file types together. Shared material might instead have a distinct owner. |
+| What concept does the directory name express? | A cohesive module can use the domain's own vocabulary (Evans, *DDD Reference*, “Modules”). A technical role can be equally useful when that is how readers find things here. |
+| Would the placement change which parts depend on each other? | A folder can make a boundary visible, but actual dependencies determine whether it holds. See [the Dependency Rule](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) for one architectural example. |
+| Does another level earn its keep? | A flat directory is cheap to scan while small. A subdivision is useful when it reveals a distinction readers need or a consumer requires. |
 
-## Order when they conflict
-
-1. **One-way flow** is never traded away.
-2. **Consistency:** follow the organizing strategy the project already uses, whether it groups by feature, by type
-   or by route. A new module follows that strategy, even when another would suit it alone.
-3. **Cohesion:** a folder of one kind takes only modules of that kind, however close a module of another kind sits
-   to its consumer. Two examples of what not to do: a data-access function in `components/`, or a hook in
-   `repositories/`.
-4. **Colocation**, inside the folder of the module's kind: a single-consumer module goes in the subfolder nearest its
-   consumer within that kind's folder.
-5. **Scope over type** and **shallow nesting** break any remaining tie.
-
-Changing the project's strategy is itself a structural change: it goes in a plan, never into a change that adds one
-module.
+When evidence conflicts, identify which source describes a requirement and which merely suggests a convention. An unusual location shared by every tool-discovered entry may be deliberate; an isolated misplaced file shouldn't establish a new convention. Prefer a reversible decision when evidence is thin, and identify what new fact would change it.

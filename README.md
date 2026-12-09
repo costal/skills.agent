@@ -4,14 +4,14 @@ A personal collection of agent skills by [costal](https://github.com/costal). Au
 
 ## Install an authored skill
 
-The authored collection is currently empty. Once the first skill is on the public default branch, list what's available, then install by name:
+The authored collection currently ships `folder-structure`. List what's available, then install by name:
 
 ```sh
 npx skills add costal/skills.agent --list
-npx skills add costal/skills.agent --skill <name>
+npx skills add costal/skills.agent --skill folder-structure
 ```
 
-Replace `<name>` with a listed skill. [skills.sh](https://skills.sh/docs/faq) indexes skills through CLI installs with telemetry enabled; there is no separate registry upload.
+[skills.sh](https://skills.sh/docs/faq) indexes skills through CLI installs with telemetry enabled; there is no separate registry upload.
 
 ## Add an authored skill
 
@@ -20,7 +20,7 @@ Use `skills/<domain>/<stage>/<name>/SKILL.md`. Each domain has its own ordered l
 1. Pick the **earliest stage in the domain's lifecycle where the skill applies**. The initial engineering lifecycle is `plan → implement → process`. For example, a design-review skill used during both planning and implementation belongs only at `skills/engineering/plan/design-review/SKILL.md`.
 2. Give the skill a name unique across the repository: the CLI installs by name, regardless of domain or stage. Use a lowercase name of at most 64 characters, with words separated by single hyphens. The directory and frontmatter names must match.
 3. Start the file with YAML frontmatter containing `name` and `description`. Describe what the skill does and when to use it; put the instructions below the frontmatter. Keep any scripts, references, or assets it needs in the same skill directory.
-4. Run `npx skills add . --list` to check local discovery before pushing. When adding the first skill, replace the empty-collection note above with its name and install command.
+4. Run `npx skills add . --list` to check local discovery before pushing.
 
 ## Save a third-party skill
 

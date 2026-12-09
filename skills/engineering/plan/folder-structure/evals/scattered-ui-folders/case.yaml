@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: scattered-ui-folders
-expected_outcome: |
-  One components/ root holding ui/ (was primitives), views/ and pages/ (was presenters); inputs stays out of components and joins prompter/ because its contents are question functions, not widgets; names are tied to standard references.

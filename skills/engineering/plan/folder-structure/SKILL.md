@@ -1,31 +1,16 @@
 ---
-name: Folder Structure
-description: Decide where a file or folder goes and what it is called. Load it before creating, moving, renaming or splitting any file or folder; before proposing a layout in a plan; and when reviewing a tree an agent produced. Load it even when the request only says "add a hook", "split this module", "pull the interface out", "break this import cycle", "where should this live" or "what should this folder be called".
+name: folder-structure
+description: Interpret, plan, or review any directory tree, including source code, content, data, and mixed workspaces. Use before creating, moving, renaming, or splitting files and folders; when reviewing a proposed tree; and for implicit placement decisions like "add a hook", "break this import cycle", "organize these assets", or "where should this live?"
 ---
 
 # Folder structure
 
-Place every module (a file or a folder) by its **kind**, under the name its workspace's **baseline** uses, at the **lowest level** that serves its consumers.
+Work out what belongs together **here**. An item's kind is its role: what it contains, who uses it, and for what. Knowing that two items are the same kind helps you compare them; it doesn't establish that their paths should share a parent.
 
-## Rules
+1. **Read the affected part of the tree.** Start with the item, its nearest comparable siblings, and their consumers. Look for the distinction the parent makes: siblings might represent features, audiences, stages of work, technical roles, or something specific to this project. A child may organize by a different distinction. See [levels](references/levels.md) and [kinds](references/kinds.md) if the pattern is unclear.
+2. **Identify what depends on the path.** Check applicable project instructions, discovery rules, build or publishing configuration, public imports, links and other readers. A path a tool consumes has different weight from a path its starter template happens to generate. A manifest can identify a tool; it does not establish the whole tree's layout. The [baseline references](references/baselines.md) can help interpret a tool you actually find.
+3. **Choose the smallest coherent placement.** Respect working path contracts and ownership boundaries. Within them, follow the local strategy that accounts for comparable items. For example, an illustration might belong to a chapter that ships as a unit, or to a shared collection indexed by an asset tool. Check who owns it and how each consumer reaches it. See [placement](references/placement.md).
+4. **Name it so the next reader can find it.** Use the vocabulary and naming pattern of its peers. Where local evidence leaves a real choice, the [sourced examples](references/standard-kinds.md) suggest names and arrangements; borrow one if its **purpose and context** fit. An established local term needs no external precedent. See [naming](references/naming.md).
+5. **Check the result against the task.** For a proposal, give the path (or relevant tree), the local evidence for it, and any reference or discovery rule a move would affect. For an edit, update affected consumers and run the relevant available checks. For a review, distinguish a concrete failure from an optional improvement; a sound tree can stay as it is.
 
-1. Every workspace follows a baseline structure, such as a Next.js app, an Ink CLI or an Effect service. Find it before changing anything, using [references/baselines.md](references/baselines.md). The baseline's own kinds and names come first; rule 6 still decides the level.
-2. Where the baseline is silent, take the kind from [references/standard-kinds.md](references/standard-kinds.md). A kind fits only when both its contents and its placement match the source. When several fit, or two rules pull different ways, rank them by [references/principles.md](references/principles.md). Decide; don't hand the choice back. If none fits, the kind is coined, and the change says why.
-3. Several loose modules of one kind become one folder, named for the kind. This holds for files and folders alike, at every level. See [references/kinds.md](references/kinds.md).
-4. A loose module of its own kind is a starting point. It becomes a folder when a second of its kind arrives.
-5. A new module joins the folder of its kind. A level's root is never its default home.
-6. A module sits at the lowest level that serves all its consumers, and dependencies point one way. See [references/placement.md](references/placement.md).
-7. A name never restates its folder. Components and hooks are named after their export; every other module is named for what it holds. See [references/naming.md](references/naming.md).
-
-Code that departs from its baseline or breaks these rules is a debt, fixed in the change that touches it.
-
-## Procedure
-
-1. **Baseline:** identify the workspace's baseline from its manifest, config and tree (rule 1). Say which baseline you found.
-2. **Level:** find the workspace and the domain, using [references/levels.md](references/levels.md) and the project's own architecture doc.
-3. **Kind:** take it from the baseline, or from the standard kinds (rule 2).
-4. **Home:** place it by rules 3–5.
-5. **Placement and dependencies:** check rule 6.
-6. **Name:** check rule 7.
-7. **Report:** list the baseline you found and each module added or moved, with its kind and the reason for its place.
-8. **Check:** run the project's lint, typecheck and boundary checks. Kinds and names are left to review.
+If the tree is new, sparse, or inconsistent, say what you can infer and choose a simple, reversible arrangement from the intended use. Add a grouping or propose a move when it solves an identifiable problem, such as ambiguous ownership, broken discovery, or a dependency cycle. A difference from a familiar example is not itself a defect. Use the [design principles](references/principles.md) to weigh tradeoffs when more than one answer fits.

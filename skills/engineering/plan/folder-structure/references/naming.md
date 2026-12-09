@@ -1,22 +1,7 @@
-# Names
+# Naming files and folders
 
-1. **A name never restates its folder,** neither as the whole name nor as a prefix.
-   - `orders/orders.ts`, `storage/storageService.ts` and `notifier/notifierEmail/` are all wrong.
-   - If the name you reach for is the folder's, the code is the folder's own module: its index.
-   - **Exception:** a component's own folder holds its parts, and the component's file keeps its export's name,
-     as @inkjs/ui does with `text-input/text-input.tsx`. Rule 2 wins there.
-   - A component with no parts beside it needs no folder of its own: `BookingCalendar.tsx`, not
-     `BookingCalendar/index.tsx`.
-2. **Only components and hooks are named after their export:** `PascalCase.tsx`, `useX.ts`. This applies to UI
-   code only.
-3. **Every other module is named for what it holds, in plain words.**
-   - `status.ts`, not `getStatus.ts`. `window.ts`, not `parseWindow.ts`.
-   - Noun compounds are fine (`queueState.ts`).
-4. **A name never repeats a level already in its path.** Inside `billing/`, the invoice report is
-   `invoice-report.ts`, not `billingInvoiceReport.ts`.
+1. Check whether the name is consumed literally or by a pattern. Preserve required route filenames, import paths, migration ordering, publishing slugs, and similar contracts unless changing the contract is part of the task.
+2. Compare peers in the same role and scope. Follow their vocabulary, case, extensions, numbering and singular/plural form where those conventions are coherent. A component named for its export or a test named for its subject can be easier to find; a different language or runner may call for another convention.
+3. Read the full path and consider how people see the name outside that path (in imports, logs, links or search results). Drop repetition that adds no information. Keep it when a tool requires it or when it makes the item identifiable on its own.
 
-**Before you commit a name,** say the full path aloud. If a word repeats, or the module reads like a function it
-exports, rename it.
-
-**Index and internals:** importing a folder's internals directly is fine until a second consumer makes their shape
-a contract worth hiding behind the index.
+For example, `billing/invoice-report.ts` can be clearer than `billing/billingInvoiceReport.ts`. That comparison doesn't justify renaming a public file, or replacing a repeated name with an index that neighboring packages don't use.

@@ -2,12 +2,13 @@
 
 Sources: https://oclif.io/docs/topics, https://oclif.io/docs/hooks, https://oclif.io/docs/generator_commands
 
-| Folder | Holds |
-| ------ | ----- |
-| `bin/` | `run.js` and `dev.js`, the executables |
-| `src/commands/<topic>/<command>.ts` | one file per command. Topics are subfolders, and oclif advises going no deeper than one or two levels. |
-| `src/hooks/<event>/` | lifecycle hooks, registered under `oclif.hooks` in `package.json` |
-| `test/` | tests mirroring `src/` |
+| Example | When the path matters |
+| ------- | --------------------- |
+| `bin/` | The [template](https://github.com/oclif/hello-world) puts launchers here. The package's `bin` entry determines which file users execute. |
+| `src/commands/<topic>/<command>.ts` | With file-based command discovery, paths under the configured commands directory determine command IDs. Moving a source file can change the public command after build. The docs recommend shallow topics for usability. |
+| `src/hooks/<event>/` | The generator groups hooks by event. The registration under `oclif.hooks` tells the CLI which module to run. |
+| `test/` | Mirroring `src/` is a template choice; check the local test runner's discovery rules. |
 
-The same `commands/` shape appears in gh (`pkg/cmd`), Shopify CLI, Gemini CLI and Vercel CLI. Shopify adds
-`services/` for command logic and `prompts/` for question sequences.
+Other CLIs also group commands: gh uses `pkg/cmd`; Shopify CLI, Gemini CLI and Vercel CLI
+have command directories. Shopify separates command logic (`services/`) from question
+sequences (`prompts/`). These trees illustrate roles; they do not establish oclif discovery.

@@ -1,15 +1,7 @@
-# Levels
+# Reading the levels that exist
 
-| Level | Example | What it is |
-| ----- | ------- | ---------- |
-| Role | `apps/`, `packages/` | what a workspace is to the product: a deployable (an app, a CLI, a service), or a library the deployables build on |
-| Workspace | `apps/web`, `packages/billing` | one package with its own manifest. It imports only what that manifest names, and its code is in `src/`. |
-| Domain | `src/orders`, `src/payments` | a function the work serves, one verb-family each, named in the domain's own language |
-| Module | `src/orders/refund.ts`, `src/notifier/` | a file or a folder |
+Start at the proposed parent and read outward until you can explain both what neighboring entries have in common and what distinguishes one from another. A project guide or architecture decision can explain a boundary that names alone wouldn't reveal.
 
-The higher a level, the more abstract and shared; the deeper, the more specific.
+For example, in `apps/web/src/orders/`, `apps/` might group deployables, `web/` might be a build unit, and `orders/` might own one feature. Verify those readings against build configuration and consumers. They describe this path; they aren't levels another project is missing. A flat tool might have no meaningful subdivision at all.
 
-A single-package project starts at the domain level.
-
-Where each concern of a particular project lives is recorded in that project's architecture doc, if it has one.
-Read it alongside this file.
+Depth doesn't by itself imply ownership or visibility. A deeply nested document can have a public URL; a file at the root may be private input to one tool. Check what reads it.

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: nextjs-baseline
-expected_outcome: |
-  Identifies the Next.js App Router baseline, keeps the framework names, follows the strategy the app already uses (project files outside app/ in src/components and src/lib) or colocates in a _private folder, and imposes no names from other baselines.

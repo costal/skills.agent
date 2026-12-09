@@ -1,7 +1,7 @@
 # Baseline: Ink CLI
 
-Ink itself prescribes nothing for an app beyond its own source tree. The established Ink CLIs below form the
-baseline.
+Ink renders the components passed to it; it does not discover widgets by directory name.
+These templates, libraries and applications illustrate different scopes for UI code.
 
 | Source | Layout |
 | ------ | ------ |
@@ -11,17 +11,8 @@ baseline.
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli/tree/main/packages/cli/src) | `src/commands/`; `src/ui/` holding `components/` (split into `shared/` for reusable widgets, `views/` for whole listings, `messages/` for one output kind each), plus `hooks/`, `contexts/` and `layouts/` |
 | [Shopify cli-kit](https://github.com/Shopify/cli/tree/main/packages/cli-kit/src/private/node/ui) | `ui/components/` (flat: prompts, inputs, banners, tables), `ui/hooks/` and `ui/contexts/` |
 
-## Applying it
-
-- **Components:** shared UI components live under one `components/` root, never as sibling top-level folders.
-  A component only one module uses stays with that module: for example, an adapter's widgets sit in the
-  adapter's folder, just as @inkjs/ui keeps each widget's parts in that widget's folder.
-- **Layers inside `components/`:** use Gemini CLI's names as one set:
-  - `shared/` for the reusable parts;
-  - `views/` for whole listings or screens.
-
-  Don't take `views/` from Gemini and give it another meaning.
-- **Primitives below `shared/`:** if the project needs that layer, `ui/` is bulletproof-react's name for it
-  (standard-kinds.md, section 4).
-- **Hooks and contexts** sit beside `components/`.
-- **The command line** follows its own baseline (oclif.md, or effect.md for `effect/cli`).
+A widget and its private state hook can stay together, as in @inkjs/ui. A component
+rendered by several commands might belong with the CLI's shared controls. A question
+interface imported by commands that don't render anything serves a different role:
+its callers need not depend on the Ink adapter. The imports distinguish these cases
+even if the project calls all three “prompts.”
