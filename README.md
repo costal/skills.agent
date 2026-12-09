@@ -1,7 +1,5 @@
 # skills.agent
 
-A collection of agent skills by [costal](https://github.com/costal).
-
 ## Skills
 
 - **`folder-structure`** — decide where a file or folder goes and what it's called, in any kind of tree (code, content, data, or a mix).
