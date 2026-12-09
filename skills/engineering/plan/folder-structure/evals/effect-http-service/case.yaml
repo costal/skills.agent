@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: effect-http-service
+expected_outcome: |
+  Identifies the Effect (HttpApi) baseline; keeps the API definitions apart from the server implementation; puts models and errors with the domain; makes the bookings store one service in its own file named for it, with no generic services/ or layers/ folder; adds the migration as 0002_<name>.ts beside 0001.

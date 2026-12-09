@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-store-module
+expected_outcome: |
+  Recognises the per-aggregate stores as one kind, puts contacts with them in a repositories/ folder (with applications, sources, discovery, jobs), keeps queue and graph out of it, and may group the history modules and the store with its migrations.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: split-to-break-cycle
+expected_outcome: |
+  The port, its two adapters and the Ink widgets and hook form one folder (e.g. prompter/) with the interface as its index, the line adapter and a keys/ (or similar) subfolder; nothing new is left loose at apps/cli/src; no name restates its folder.
