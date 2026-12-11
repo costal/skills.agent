@@ -1,10 +1,10 @@
 # Contract Tests
 
-**A contract test shows that an API answers exactly as its contract says.** It locks the **HTTP surface** of a service — the request and response **shapes** and statuses each route promises — so the clients' network mocks and types stay honest. It asserts shape and status against the **shared types**, the single source of truth for the real schema, the mock handlers and these tests. It does **not** need live databases or third-party services: bindings are stubbed at the environment seam.
+**A contract test shows that an API answers exactly as its contract says.** It locks the **HTTP surface** of a service — the request and response **shapes** and statuses each route promises — so the clients' network mocks stay honest. It asserts shape and status against the **contract's authoritative definition**, wherever the codebase keeps it: shared types the server and clients both import, or an OpenAPI document the clients generate from. It does **not** need live databases or third-party services: bindings are stubbed at the environment seam.
 
 ## Why this tier matters
 
-The client tiers mock the API at the network. If those mocks drift from what the API actually returns, green tests lie. Contract tests pin the real API's shape to the same types the mock handlers are built from, closing the drift gap.
+The client tiers mock the API at the network. If those mocks drift from what the API actually returns, green tests lie. Contract tests pin the real API's shape to the same definition the mock handlers are built from, closing the drift gap.
 
 ## Pattern
 
@@ -32,11 +32,11 @@ describe("contract: /translate", () => {
 ## Standards
 
 - One `describe` per route; assert **shape + status**, not live data.
-- Derive expected shapes from the shared types — never hand-duplicate a shape that could drift.
-- Keep the clients' mock handlers aligned with these expectations; a contract change updates types → handlers → tests together, in one change.
+- Derive expected shapes from the contract's authoritative definition — never hand-duplicate a shape that could drift.
+- Keep the clients' mock handlers aligned with these expectations; a contract change updates the definition, the handlers and the tests together, in one change. Where clients generate their types from an OpenAPI document, that document is the one source and the clients consume it.
 - Stub bindings (databases, service bindings) at the environment seam; do not reach real infrastructure.
 
 ## When a contract test fails
 
-1. Did the route's shape change intentionally? → update the shared type, the mock handlers, and the test together.
+1. Did the route's shape change intentionally? → update the contract definition, the mock handlers, and the test together.
 2. Unintentional shape drift → **code-etiquette** (an API route is a critical path: list + defer if structural).

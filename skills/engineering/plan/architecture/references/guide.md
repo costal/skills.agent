@@ -9,7 +9,7 @@ one line, so the reader knows it was considered.
 | (conclusion) | The title (`<Scope>: <level> architecture guide`), the purpose in one sentence, up to four reasons, and a link to the Linear project; `@answer scope=` names the level, the revision and the map's file |
 | `map` | `@diagram architecture id=<slug>-map source=candidate.json`, `@steps` that walk its main path, a table of where the defining components meet (From, To, What passes or waits, When), and the trace (step 3.9): Outline node, On the map, Why more than one box |
 | `scenarios` | One `@steps` per further scenario over the same map; a `@sequence` only where the order across three or more parts is the point (four diagrams per page at most) |
-| `stores` | A table: Store, Holds (naming each declared table or binding it covers), and below it one line naming the declared tables outside this scope, Written by, Read by, Removed by, Why this store, Sealed |
+| `stores` | A table: Store, Holds (naming each table, binding or file it covers), and below it one line naming the stores outside this scope, Written by, Read by, Removed by, Why this store, Sealed |
 | `decisions` | A table: Decision, Why, Rules out |
 | `crosscutting` | Encryption and keys, persistence, errors and retries, identity |
 | `deployment` | A table: Unit, Runs on, Binds |

@@ -32,8 +32,9 @@ Suggest a project when the plan has **one goal** (its issues serve the same outc
 the same area) and either holds:
 
 - **Amount:** reaching the goal takes more than a few issues, enough that they fall into stages,
-  each reviewed before the next starts (its milestones). A few features toward one goal are
-  standard issues, related where they touch, never a project for their number alone.
+  each reviewed before the next starts — milestones. A milestone is a project stage: its issues
+  are reviewed together before the next stage begins. A few features toward one goal are standard
+  issues, related where they touch, never a project for their number alone.
 - **Complexity:** the work changes the architecture: it spans and scales to the features that
   exist or are ahead, so other features are affected by it, even when it is one feature with its
   sub-features.
@@ -74,10 +75,11 @@ now, in the same step as the move, never handed back as open questions:
   the same thing takes the moved work as its sub-feature, or the moved issue absorbs it; never two
   parallel issues.
 - **The source drops what left:** its description (every section of the project template the work
-  touches), its telemetry feature's events and projections, and its relations.
-- **The destination takes it:** the same sections, its telemetry feature, and a milestone for the
-  moved issues in the order they can be built. An issue left with no project carries its own
-  measures.
+  touches), the events and projections its telemetry feature records for the moved work, and its
+  relations.
+- **The destination takes it:** the same sections, its telemetry feature's events and projections
+  where it has one, and a milestone for the moved issues in the order they can be built. An issue
+  left with no project carries its own measures.
 - **What the tools cannot do is said in the same report:** an emptied milestone to delete or a
   milestone to reorder, done by the user in Linear.
 
@@ -103,7 +105,8 @@ from then on its issues take any type.
   3. Post a new Release note on it that describes the final behavior as the reader first meets it;
      the newest note counts.
 - **New scope** that no built issue covers is a feature, or a sub-feature of the feature it
-  extends, recorded as usual ([issue](issue.md)); its telemetry feature is one of these.
+  extends, recorded as usual ([issue](issue.md)); a telemetry feature, where the product records
+  telemetry, is one of these.
 - **A rework already recorded as its own issue** is folded into the issue it reworked: the prior
   issue's description takes its scope and criteria as above, its Release note is rewritten, and the
   rework takes the workspace's internal label so the changelog leaves it out. Its status stays Linear's.

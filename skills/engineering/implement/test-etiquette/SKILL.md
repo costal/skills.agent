@@ -11,6 +11,8 @@ description: How tests are written, placed and fixed. Use when writing, reviewin
 
 **Every test has a cost.** It runs on every change and is maintained for as long as it exists. Too many tests slow every change without telling anyone more about whether the product works. So the suite holds the fewest tests that show the features work, and each behavior is tested once, at the one place that can show it.
 
+**A test's cost is the load of its run, paid on every run.** The fast lanes — pre-commit, pre-push and the quick loops that run on every change — pay that cost constantly, so a test that starts a browser, a database or the app process slows every change. A test pays for the resources it needs and nothing less: when it needs more to run than it shows, the suite is slower without learning more. Choose the cheapest tier that shows the behavior and reuse the setup its tier already has instead of paying it again per test. The slow tiers stay out of the fast lanes: pre-push only re-affirms what already ran locally, and a merge to master runs the full suite, where every tier runs.
+
 **A failing test is a defect until its cause is found.** First check that the test itself is right: its expectation, its tier, its setup. Then let it tell you about the code. A test is never made to pass by weakening its assertion, mocking the thing it tests, or working around the real wiring, because a test that passes that way no longer shows anything. A defect in the source is fixed under the code-etiquette skill.
 
 ## The suite follows the shape of the code
@@ -55,7 +57,7 @@ A feature's behaviors include its branches, states and failures. [variation-cove
 ## Writing a test
 
 1. **Name the feature output the test proves correct.** If there isn't one, don't write the test.
-2. **Pick the tier whose question it answers.**
+2. **Pick the cheapest tier whose question it answers.**
 3. **Look for a test that already shows it,** at that tier and the ones around it. If one does, extend it instead of adding another.
 4. **Read the tier's reference and test the real subject.** Mock only the boundary that tier names. Assert what the user, or the store, ends up with.
 5. **Prune.** List the tests the change makes redundant: the same behavior shown elsewhere, the pieces of what the risen test now shows whole, the features' tests of mechanics now fundamental, tests of code the change removed. Delete them, folding into the risen test only a result it cannot otherwise show.

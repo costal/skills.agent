@@ -1,18 +1,22 @@
 # Integration Tests
 
-**An integration test shows that behavior crossing environments works:** the store and the network, storage and sync, a worker. That is the only thing it is useful for.
+**An integration test shows that behavior crossing environments works:** storage and sync, a worker and its store, a component and its data source. That is the only thing it is useful for.
 
-Integration tests wire **real units together** behind a mocked network boundary only. Build the **real store** the app builds, inject the feature's state and endpoints, render the real component (when UI), and let requests resolve through network-level handlers (msw or the like) built from the same types the API uses. No stubbing of the store, reducers, endpoints, or the layers between them.
+Integration tests wire **real units together** behind the narrowest seam that must be mocked: build the real units the way the code does, and mock only what cannot run in the test environment (typically the network). No stubbing of the units themselves or the layers between them.
 
 ## Mock boundary
 
+What counts as a unit and where the seam lies is the code's own. In a client that fetches data and renders it, the seam is the network, and everything behind it is real:
+
 | Layer | In an integration test |
 |-------|------------------------|
-| Store, slices, selectors | **real** — the app's own store factory |
+| State store and its slices/selectors | **real** — the app's own store factory |
 | Data-fetching endpoints | **real** — exercised end-to-end |
 | Network (the API) | **mocked at the network** — contract-backed handlers |
 | Resolution and capability layers | **real** — set the client's kind; inject a fake only to simulate a platform engine |
 | Worker / WASM | stub at the seam only when the test environment cannot run it |
+
+An integration with no UI and no network has no store to build and no handlers to write: its seam is whatever external resource it reads or writes, and that alone is stubbed.
 
 ## Pattern (data fetching + network handlers)
 
@@ -34,9 +38,9 @@ Drive **success, empty, and error** by overriding the handler per test (`server.
 ## Standards
 
 - One `describe` per flow under test; behavior-named scenarios.
-- Reset network handlers and the store between tests (in the shared setup file).
-- Assert the user-observable result of the wired flow, not intermediate calls.
-- Keep handlers in one shared place so request and response shapes track the API contract — do not hand-write divergent inline handlers.
+- Reset the mocked seam and any shared state between tests (in the shared setup file).
+- Assert the observable result of the wired flow, not intermediate calls.
+- Where the seam is mocked at the network, keep the handlers in one shared place so request and response shapes track the API contract — do not hand-write divergent inline handlers.
 
 ## Variation coverage
 
@@ -44,6 +48,6 @@ Per [variation-coverage.md](variation-coverage.md): cover the success path, each
 
 ## When an integration test fails
 
-1. Handler shape matches the shared type / the API contract?
-2. Store built fresh and state injected? Handlers reset between tests?
+1. Is the mocked seam shaped to what it really returns or accepts?
+2. Are the real units built fresh and the seam reset between tests?
 3. Still failing against the real wiring → **code-etiquette**.

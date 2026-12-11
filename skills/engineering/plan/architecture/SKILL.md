@@ -80,9 +80,11 @@ outline (a route retired, a part replaced), the code wins, and the guide lists t
 configuration (every declared database, bucket and hosted object is a store or a runtime), and
 follow imports and call sites until each flow reaches its store or its boundary. A part the code
 has and the outline lacks is added only when a drawn flow touches it. Then account
-for the declared stores: list each table in the schema and each storage binding in the
-deployment configuration (a grep of the schema and the config). Each one a drawn flow reads or
-writes gets a place, a store box of its own or part of another by step 3.5, so none can vanish
+for every store: follow each flow's persistence calls to the data it keeps, so a store read and
+written only through files is found by its call sites. Where the codebase declares them, list each
+table in the schema and each storage binding in the deployment configuration (a grep of the
+schema and the config) as evidence of the same stores. Each store a drawn flow reads or writes
+gets a place, a store box of its own or part of another by step 3.5, so none can vanish
 unnoticed. The rest belong to other scopes (sign-in, billing, reporting): name them in one line
 of the guide as outside this map, and draw nothing for them. Stop there:
 the drawing needs these paths, not a survey of the repository. Find with grep (`-n`), then read
@@ -97,13 +99,13 @@ Read to answer these questions; their answers go into the map or the guide, each
 | -------- | --------- |
 | Every component | What is it, as the project names it and as the standard concept (step 4)? What does it hold or transform? Which boundary does it sit on? |
 | The components the purpose names | Where do they meet, in both directions: data one hands the other, an order one waits on, a contract one borrows? Two that never meet are independent: confirm it in the code |
-| Every store (database, bucket, log, cache, durable state; each declared table the flows touch lands in one, step 3.5) | What does it hold? Who writes it, who reads it, who removes it (delete, compaction, cron, expiry)? Why this store, over what? Sealed or plain? How long is data kept? |
+| Every store (database, bucket, log, cache, durable state; each store the flows touch lands in one, step 3.5) | What does it hold? Who writes it, who reads it, who removes it (delete, compaction, cron, expiry)? Why this store, over what? Sealed or plain? How long is data kept? |
 | Decisions | The choice, its reason, what it rules out (a "because" in the code, the project's approach or alternatives) |
 | Failure paths | The trigger, and what the system guarantees then |
 | Names | Does one collide with a common meaning (a "change log" that is a replication log, not `CHANGELOG.md`)? |
 
 A store with writers and no reader you can find has a reader you missed, or is a defect worth
-reporting: grep its table and binding names for reads too.
+reporting: grep for reads of the data it keeps.
 
 **A redraw is an edit.** When the scope already has a map in `.archify/`, change only what
 changed since its `revision` (`git diff --stat <revision>..HEAD`, and the issues landed since):
@@ -401,7 +403,7 @@ Read the map and the guide once, as someone new to the codebase:
 - [ ] One level (step 3.5): carriers are edges; data that exists only for another store is part
       of it; stores with their own writers or readers, transformers, removers and multi-store
       writers have boxes; no label is a table or function name; no box holds two components.
-- [ ] Every declared table and storage binding a drawn flow touches is in a store box and in
+- [ ] Every store a drawn flow touches is in a store box and in
       the guide's stores table; the rest are named in one line as outside the scope.
 - [ ] Every flow reaches its end: each consumer at the level is drawn, no edge dead-ends.
 - [ ] A library object that holds state other components read and write is its own store box,
